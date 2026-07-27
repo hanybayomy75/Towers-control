@@ -1,0 +1,6 @@
+{
+  "name": "إدارة حسابات الأبراج السكنية",
+  "description": "نظام مالي وإداري متكامل لإدارة حسابات الشقق والمديونيات وإصدار الإيصالات لبرج القدس وبرج المعتز 10 مع عزل كامل للبيانات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
