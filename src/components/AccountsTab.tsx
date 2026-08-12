@@ -35,10 +35,10 @@ export default function AccountsTab({
   const [addColVal, setAddColVal] = useState('');
 
   const [editingPrev, setEditingPrev] = useState(false);
-  const [tempPrev, setTempPrev] = useState(prevBalance.toString());
+  const [tempPrev, setTempPrev] = useState((prevBalance ?? 0).toString());
 
   const [editingDebtPaid, setEditingDebtPaid] = useState(false);
-  const [tempDebtPaid, setTempDebtPaid] = useState(debtPaidAmount.toString());
+  const [tempDebtPaid, setTempDebtPaid] = useState((debtPaidAmount ?? 0).toString());
 
   const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
   const totalCollected = colAmount + debtPaidAmount;

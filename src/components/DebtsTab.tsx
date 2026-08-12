@@ -161,11 +161,11 @@ export default function DebtsTab({
 
   const openEditModal = (d: Debt) => {
     setEditDebtId(d.id);
-    setEdFloor(d.floor.toString());
-    setEdLtr(d.ltr);
-    setEdName(d.name);
-    setEdAmt(d.amount.toString());
-    setEdNote(d.note);
+    setEdFloor((d.floor ?? 1).toString());
+    setEdLtr(d.ltr ?? '');
+    setEdName(d.name ?? '');
+    setEdAmt((d.amount ?? 0).toString());
+    setEdNote(d.note ?? '');
   };
 
   const handleSaveEdit = () => {

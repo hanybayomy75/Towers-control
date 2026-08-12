@@ -40,11 +40,12 @@ export default function ReceiptsTab({
     const apt = monthlyApts[idx];
     const res = residents[idx];
     setEditingAptIdx(idx);
-    // If monthly override amount is 0, show the resident default amount
-    setEditAmt(apt.amount > 0 ? apt.amount.toString() : res.defaultAmount.toString());
-    setEditPaid(apt.paid);
-    setEditNote(apt.note);
-    setEditSkip(apt.skip);
+    const defaultAmt = res?.defaultAmount ?? 200;
+    const amt = (apt && apt.amount > 0) ? apt.amount : defaultAmt;
+    setEditAmt(amt.toString());
+    setEditPaid(apt?.paid ?? 1);
+    setEditNote(apt?.note ?? '');
+    setEditSkip(apt?.skip ?? 0);
   };
 
   const handleSaveModal = () => {
@@ -540,7 +541,7 @@ html,body{background:#fff !important;font-family:Arial,sans-serif;color:#1a1a1a;
                 <label className="text-xs theme-muted font-semibold">قيمة الإيصال لهذا الشهر (ج.م)</label>
                 <input
                   type="number"
-                  value={editAmt}
+                  value={editAmt ?? ''}
                   onChange={(e) => setEditAmt(e.target.value)}
                   className="w-full theme-input border theme-border rounded px-2.5 py-1.5 text-sm theme-text outline-none focus:border-amber-500"
                 />
@@ -549,7 +550,7 @@ html,body{background:#fff !important;font-family:Arial,sans-serif;color:#1a1a1a;
               <div className="flex flex-col gap-1">
                 <label className="text-xs theme-muted font-semibold">حالة سداد الإيصال</label>
                 <select
-                  value={editPaid}
+                  value={editPaid ?? 1}
                   onChange={(e) => setEditPaid(Number(e.target.value))}
                   className="w-full theme-input border theme-border rounded px-2 py-1.5 text-sm theme-text outline-none focus:border-amber-500"
                 >
@@ -561,7 +562,7 @@ html,body{background:#fff !important;font-family:Arial,sans-serif;color:#1a1a1a;
               <div className="flex flex-col gap-1">
                 <label className="text-xs theme-muted font-semibold">هل تود إغلاق الإيصال (لا يطبع/يرسل)؟</label>
                 <select
-                  value={editSkip}
+                  value={editSkip ?? 0}
                   onChange={(e) => setEditSkip(Number(e.target.value))}
                   className="w-full theme-input border theme-border rounded px-2 py-1.5 text-sm theme-text outline-none focus:border-amber-500"
                 >
@@ -574,7 +575,7 @@ html,body{background:#fff !important;font-family:Arial,sans-serif;color:#1a1a1a;
                 <label className="text-xs theme-muted font-semibold">ملاحظات خاصة بهذه الشقة في هذا الشهر</label>
                 <input
                   type="text"
-                  value={editNote}
+                  value={editNote ?? ''}
                   onChange={(e) => setEditNote(e.target.value)}
                   placeholder="مثال: دفع نصف المبلغ"
                   className="w-full theme-input border theme-border rounded px-2.5 py-1.5 text-sm theme-text outline-none focus:border-amber-500"
